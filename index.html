@@ -1,0 +1,2367 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Reeta Tari | Family Health & Cosmetic Skin Clinic</title>
+<meta name="description" content="Dr. Reeta Tari - Specialist in Acne, PCOD Treatment, Skin Brightening, Laser, PRP, Chemical Peels & more. Kandivali West, Mumbai.">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Phosphor Icons -->
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/fill/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/bold/style.css">
+
+<style>
+/* ═══════════════════════════════════════════
+   CSS VARIABLES & THEME SYSTEM
+   ═══════════════════════════════════════════ */
+:root {
+  /* Brand Colors */
+  --teal-50: #e6faf8;
+  --teal-100: #b3f0e8;
+  --teal-200: #80e6d8;
+  --teal-300: #4ddcc8;
+  --teal-400: #26d4bb;
+  --teal-500: #0fb9a1;
+  --teal-600: #0d9a86;
+  --teal-700: #0a7b6b;
+  --teal-800: #075c50;
+  --teal-900: #043d35;
+
+  --gold-400: #f5c842;
+  --gold-500: #e6b800;
+
+  /* Timing */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+  /* Spacing */
+  --section-pad: clamp(60px, 10vw, 120px);
+  --container-max: 1200px;
+}
+
+/* LIGHT THEME */
+[data-theme="light"] {
+  --bg-primary: #f8fffe;
+  --bg-secondary: #eef9f7;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f0faf8;
+  --bg-glass: rgba(255, 255, 255, 0.7);
+  --bg-nav: rgba(248, 255, 254, 0.85);
+  --text-primary: #1a2e2b;
+  --text-secondary: #4a6a65;
+  --text-muted: #7a9a95;
+  --border-color: rgba(13, 154, 134, 0.12);
+  --border-light: rgba(13, 154, 134, 0.06);
+  --shadow-sm: 0 2px 8px rgba(4, 61, 53, 0.06);
+  --shadow-md: 0 8px 30px rgba(4, 61, 53, 0.08);
+  --shadow-lg: 0 20px 60px rgba(4, 61, 53, 0.1);
+  --shadow-glow: 0 0 40px rgba(15, 185, 161, 0.15);
+  --accent: var(--teal-500);
+  --accent-hover: var(--teal-600);
+  --accent-light: var(--teal-50);
+  --gradient-hero: linear-gradient(135deg, #f8fffe 0%, #e6faf8 40%, #d4f5f0 100%);
+  --gradient-accent: linear-gradient(135deg, var(--teal-500), var(--teal-400));
+  --noise-opacity: 0.03;
+  --hero-overlay: rgba(248, 255, 254, 0.4);
+}
+
+/* DARK THEME */
+[data-theme="dark"] {
+  --bg-primary: #0c1a18;
+  --bg-secondary: #112220;
+  --bg-card: #162b28;
+  --bg-card-hover: #1a3633;
+  --bg-glass: rgba(12, 26, 24, 0.8);
+  --bg-nav: rgba(12, 26, 24, 0.9);
+  --text-primary: #e8f5f3;
+  --text-secondary: #a0c4be;
+  --text-muted: #6a948d;
+  --border-color: rgba(15, 185, 161, 0.15);
+  --border-light: rgba(15, 185, 161, 0.08);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 60px rgba(15, 185, 161, 0.12);
+  --accent: var(--teal-400);
+  --accent-hover: var(--teal-300);
+  --accent-light: rgba(15, 185, 161, 0.1);
+  --gradient-hero: linear-gradient(135deg, #0c1a18 0%, #112220 40%, #0a2420 100%);
+  --gradient-accent: linear-gradient(135deg, var(--teal-400), var(--teal-300));
+  --noise-opacity: 0.04;
+  --hero-overlay: rgba(12, 26, 24, 0.5);
+}
+
+/* ═══════════════════════════════════════════
+   RESET & BASE
+   ═══════════════════════════════════════════ */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition: background 0.5s ease, color 0.4s ease;
+}
+
+[data-lang="hi"] body,
+[data-lang="hi"] .hindi-font {
+  font-family: 'Noto Sans Devanagari', 'DM Sans', sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.2;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; border: none; background: none; font-family: inherit; }
+ul { list-style: none; }
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ═══════════════════════════════════════════
+   NOISE TEXTURE OVERLAY
+   ═══════════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  opacity: var(--noise-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 200px;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL ANIMATIONS
+   ═══════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.8s var(--ease-out-expo), transform 0.8s var(--ease-out-expo);
+}
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger children */
+.stagger-children .reveal:nth-child(1) { transition-delay: 0.05s; }
+.stagger-children .reveal:nth-child(2) { transition-delay: 0.12s; }
+.stagger-children .reveal:nth-child(3) { transition-delay: 0.19s; }
+.stagger-children .reveal:nth-child(4) { transition-delay: 0.26s; }
+.stagger-children .reveal:nth-child(5) { transition-delay: 0.33s; }
+.stagger-children .reveal:nth-child(6) { transition-delay: 0.40s; }
+.stagger-children .reveal:nth-child(7) { transition-delay: 0.47s; }
+.stagger-children .reveal:nth-child(8) { transition-delay: 0.54s; }
+.stagger-children .reveal:nth-child(9) { transition-delay: 0.61s; }
+.stagger-children .reveal:nth-child(10) { transition-delay: 0.68s; }
+
+/* 3D tilt on hover */
+.tilt-card {
+  transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+   ═══════════════════════════════════════════ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 0 24px;
+  background: var(--bg-nav);
+  backdrop-filter: blur(20px) saturate(1.8);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  border-bottom: 1px solid var(--border-light);
+  transition: all 0.4s ease;
+}
+
+.navbar.scrolled {
+  box-shadow: var(--shadow-md);
+}
+
+.nav-inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-logo-icon {
+  width: 44px;
+  height: 44px;
+  background: var(--gradient-accent);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 22px;
+  box-shadow: 0 4px 15px rgba(15, 185, 161, 0.3);
+}
+
+.nav-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.nav-logo-text small {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-links a {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  position: relative;
+  transition: color 0.3s ease;
+  padding: 4px 0;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+  transition: width 0.3s var(--ease-out-expo);
+}
+
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { width: 100%; }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.nav-btn:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+  border-color: var(--border-color);
+}
+
+.lang-toggle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  width: auto;
+  padding: 0 12px;
+  gap: 4px;
+}
+
+.nav-cta {
+  padding: 10px 24px;
+  background: var(--gradient-accent);
+  color: white;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(15, 185, 161, 0.25);
+}
+
+.nav-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(15, 185, 161, 0.35);
+}
+
+/* Hamburger */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 28px;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.hamburger span {
+  display: block;
+  height: 2.5px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+/* Mobile Menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--bg-primary);
+  z-index: 999;
+  padding: 100px 32px 32px;
+  flex-direction: column;
+  gap: 0;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.mobile-menu.open {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mobile-menu a {
+  font-size: 1.5rem;
+  font-weight: 600;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-light);
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.mobile-menu a:hover { color: var(--accent); }
+
+.mobile-menu-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* ═══════════════════════════════════════════
+   HERO SECTION
+   ═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--gradient-hero);
+  padding-top: 72px;
+}
+
+.hero-bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.4;
+  animation: float 20s infinite ease-in-out;
+}
+
+.hero-bg-orb:nth-child(1) {
+  width: 500px;
+  height: 500px;
+  background: var(--teal-200);
+  top: -100px;
+  right: -100px;
+  animation-delay: 0s;
+}
+
+.hero-bg-orb:nth-child(2) {
+  width: 350px;
+  height: 350px;
+  background: var(--teal-300);
+  bottom: -50px;
+  left: -50px;
+  animation-delay: -7s;
+}
+
+.hero-bg-orb:nth-child(3) {
+  width: 250px;
+  height: 250px;
+  background: var(--gold-400);
+  top: 40%;
+  left: 50%;
+  opacity: 0.15;
+  animation-delay: -14s;
+}
+
+[data-theme="dark"] .hero-bg-orb { opacity: 0.08; }
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -30px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 40px 0;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  background: var(--accent-light);
+  border: 1px solid var(--border-color);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 24px;
+  animation: fadeInUp 0.8s var(--ease-out-expo) 0.2s both;
+}
+
+.hero-badge i { font-size: 1rem; }
+
+.hero-title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  animation: fadeInUp 0.8s var(--ease-out-expo) 0.35s both;
+}
+
+.hero-title .accent { color: var(--accent); }
+
+.hero-subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-bottom: 24px;
+  animation: fadeInUp 0.8s var(--ease-out-expo) 0.5s both;
+}
+
+.hero-desc {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 520px;
+  line-height: 1.7;
+  margin-bottom: 36px;
+  animation: fadeInUp 0.8s var(--ease-out-expo) 0.65s both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeInUp 0.8s var(--ease-out-expo) 0.8s both;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: var(--gradient-accent);
+  color: white;
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 30px rgba(15, 185, 161, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(15, 185, 161, 0.4);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-image-wrapper {
+  position: relative;
+  animation: fadeInUp 0.8s var(--ease-out-expo) 0.4s both;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  background: var(--bg-card);
+  aspect-ratio: 4/5;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-float-card {
+  position: absolute;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 16px 20px;
+  box-shadow: var(--shadow-md);
+  animation: floatCard 6s infinite ease-in-out;
+}
+
+.hero-float-card.card-rating {
+  bottom: 30px;
+  left: -30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-float-card.card-patients {
+  top: 30px;
+  right: -20px;
+  text-align: center;
+}
+
+.card-rating-stars {
+  color: var(--gold-400);
+  font-size: 1.1rem;
+  display: flex;
+  gap: 2px;
+}
+
+.card-rating-text {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.card-rating-score {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.card-patients-num {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.card-patients-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 40px;
+  animation: fadeInUp 0.8s var(--ease-out-expo) 0.95s both;
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   MARQUEE / TRUST BAR
+   ═══════════════════════════════════════════ */
+.trust-bar {
+  padding: 24px 0;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
+  overflow: hidden;
+}
+
+.marquee {
+  display: flex;
+  gap: 48px;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+
+.marquee-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.marquee-item i {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ═══════════════════════════════════════════
+   SECTION STYLES (SHARED)
+   ═══════════════════════════════════════════ */
+.section {
+  padding: var(--section-pad) 0;
+  position: relative;
+}
+
+.section-alt { background: var(--bg-secondary); }
+
+.section-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 60px;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.section-label::before,
+.section-label::after {
+  content: '';
+  width: 24px;
+  height: 1.5px;
+  background: var(--accent);
+  border-radius: 2px;
+}
+
+.section-title {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.section-desc {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════════════
+   ABOUT SECTION
+   ═══════════════════════════════════════════ */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.about-image {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  aspect-ratio: 4/5;
+  background: var(--bg-card);
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-image-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.about-badge-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--gradient-accent);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.about-badge-text h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.about-badge-text p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.about-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.about-title {
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 20px;
+}
+
+.about-text {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.about-highlight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+  transition: all 0.3s ease;
+}
+
+.about-highlight:hover {
+  border-color: var(--accent);
+  transform: translateX(4px);
+}
+
+.about-highlight i {
+  color: var(--accent);
+  font-size: 1.2rem;
+}
+
+.about-highlight span {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* ═══════════════════════════════════════════
+   TREATMENTS / SERVICES
+   ═══════════════════════════════════════════ */
+.treatments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.treatment-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 32px 28px;
+  transition: all 0.4s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+
+.treatment-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-accent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.treatment-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+}
+
+.treatment-card:hover::before { opacity: 1; }
+
+.treatment-icon {
+  width: 56px;
+  height: 56px;
+  background: var(--accent-light);
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.treatment-card:hover .treatment-icon {
+  background: var(--gradient-accent);
+  color: white;
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.treatment-card h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.treatment-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════
+   WHY CHOOSE US
+   ═══════════════════════════════════════════ */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.why-card {
+  text-align: center;
+  padding: 40px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  transition: all 0.4s var(--ease-out-expo);
+}
+
+.why-card:hover {
+  transform: translateY(-8px) rotateX(2deg) rotateY(-2deg);
+  box-shadow: var(--shadow-glow);
+  border-color: var(--accent);
+}
+
+.why-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 20px;
+  background: var(--accent-light);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: var(--accent);
+  transition: all 0.4s var(--ease-spring);
+}
+
+.why-card:hover .why-icon {
+  background: var(--gradient-accent);
+  color: white;
+  transform: rotateY(180deg);
+}
+
+.why-card h3 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.why-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+   ═══════════════════════════════════════════ */
+.testimonials-slider {
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonials-track {
+  display: flex;
+  gap: 24px;
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+.testimonial-card {
+  min-width: calc(33.333% - 16px);
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 32px;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.testimonial-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-color);
+}
+
+.testimonial-stars {
+  display: flex;
+  gap: 3px;
+  color: var(--gold-400);
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+.testimonial-text {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.testimonial-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gradient-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.testimonial-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+.testimonial-role {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.testimonials-nav {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.testimonials-nav button {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.testimonials-nav button:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* ═══════════════════════════════════════════
+   GALLERY
+   ═══════════════════════════════════════════ */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.gallery-item {
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+  background: var(--bg-card);
+  position: relative;
+  cursor: pointer;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+}
+
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+.gallery-overlay span {
+  color: white;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ═══════════════════════════════════════════
+   LOCATION / MAP
+   ═══════════════════════════════════════════ */
+.location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.location-map {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-light);
+  aspect-ratio: 4/3;
+}
+
+.location-map iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.location-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.location-item {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.location-item:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.location-item-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--accent-light);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.location-item h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.location-item p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════
+   CTA SECTION
+   ═══════════════════════════════════════════ */
+.cta-section {
+  background: var(--gradient-accent);
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+.cta-content {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+  padding: 80px 0;
+}
+
+.cta-content h2 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  color: white;
+  margin-bottom: 16px;
+}
+
+.cta-content p {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 520px;
+  margin: 0 auto 32px;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: white;
+  color: var(--teal-700);
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.btn-white:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.btn-outline-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: transparent;
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 14px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-outline-white:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: white;
+  transform: translateY(-3px);
+}
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+.footer {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-light);
+  padding: 60px 0 24px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 40px;
+}
+
+.footer-brand p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-top: 16px;
+  max-width: 300px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.footer-social a {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+}
+
+.footer-social a:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
+.footer-col h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.footer-col a {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  padding: 6px 0;
+  transition: all 0.3s ease;
+}
+
+.footer-col a:hover {
+  color: var(--accent);
+  transform: translateX(4px);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border-light);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.footer-bottom p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.footer-bottom a {
+  color: var(--accent);
+}
+
+/* ═══════════════════════════════════════════
+   WHATSAPP FAB
+   ═══════════════════════════════════════════ */
+.whatsapp-fab {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 900;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.8rem;
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+  transition: all 0.3s var(--ease-out-back);
+  animation: pulse-wa 2s infinite;
+}
+
+.whatsapp-fab:hover {
+  transform: scale(1.12);
+  box-shadow: 0 8px 32px rgba(37, 211, 102, 0.5);
+}
+
+.whatsapp-fab .tooltip {
+  position: absolute;
+  right: 72px;
+  background: var(--bg-card);
+  color: var(--text-primary);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateX(10px);
+  border: 1px solid var(--border-light);
+}
+
+.whatsapp-fab:hover .tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@keyframes pulse-wa {
+  0%, 100% { box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4); }
+  50% { box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4), 0 0 0 12px rgba(37, 211, 102, 0.1); }
+}
+
+/* ═══════════════════════════════════════════
+   BACK TO TOP
+   ═══════════════════════════════════════════ */
+.back-to-top {
+  position: fixed;
+  bottom: 100px;
+  right: 28px;
+  z-index: 899;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--accent);
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.back-to-top:hover {
+  background: var(--accent);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonial-card { min-width: calc(50% - 12px); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .hero-desc { margin-left: auto; margin-right: auto; }
+  .hero-actions { justify-content: center; }
+  .hero-stats { justify-content: center; }
+
+  .hero-image { max-width: 360px; }
+  .hero-float-card.card-rating { left: 0; }
+  .hero-float-card.card-patients { right: 0; }
+
+  .about-grid { grid-template-columns: 1fr; }
+  .about-highlights { grid-template-columns: 1fr; }
+
+  .treatments-grid { grid-template-columns: 1fr; }
+
+  .why-grid { grid-template-columns: 1fr 1fr; }
+
+  .testimonial-card { min-width: calc(100% - 0px); }
+
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .location-grid { grid-template-columns: 1fr; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 480px) {
+  .why-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .hero-stats { flex-direction: column; gap: 20px; }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .cta-buttons { flex-direction: column; align-items: center; }
+}
+
+/* ═══════════════════════════════════════════
+   BILINGUAL TOGGLE HELPERS
+   ═══════════════════════════════════════════ */
+[data-lang="en"] .hi { display: none; }
+[data-lang="hi"] .en { display: none; }
+
+/* Smooth theme transition for all elements */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0s;
+}
+body, .navbar, .section, .footer, .treatment-card, .why-card, .testimonial-card,
+.location-item, .about-highlight, .hero-float-card, .btn-secondary, .nav-btn,
+.footer-social a, .back-to-top, .whatsapp-fab .tooltip {
+  transition-duration: 0.4s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ═══════════════════ NAVIGATION ═══════════════════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-icon"><i class="ph ph-leaf"></i></div>
+      <div class="nav-logo-text">
+        Dr. Reeta Tari
+        <small><span class="en">Skin & Cosmetic Clinic</span><span class="hi">त्वचा एवं कॉस्मेटिक क्लिनिक</span></small>
+      </div>
+    </a>
+
+    <div class="nav-links">
+      <a href="#about"><span class="en">About</span><span class="hi">परिचय</span></a>
+      <a href="#treatments"><span class="en">Treatments</span><span class="hi">उपचार</span></a>
+      <a href="#why-us"><span class="en">Why Us</span><span class="hi">क्यों चुनें</span></a>
+      <a href="#reviews"><span class="en">Reviews</span><span class="hi">समीक्षा</span></a>
+      <a href="#gallery"><span class="en">Gallery</span><span class="hi">गैलरी</span></a>
+      <a href="#location"><span class="en">Location</span><span class="hi">स्थान</span></a>
+    </div>
+
+    <div class="nav-actions">
+      <button class="nav-btn lang-toggle" id="langToggle" aria-label="Switch Language">
+        <span class="en">हिं</span><span class="hi">EN</span>
+      </button>
+      <button class="nav-btn" id="themeToggle" aria-label="Toggle Dark Mode">
+        <i class="ph ph-moon" id="themeIcon"></i>
+      </button>
+      <a href="tel:+919324377199" class="nav-cta">
+        <i class="ph ph-phone"></i>
+        <span class="en">Book Now</span><span class="hi">बुक करें</span>
+      </a>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()"><span class="en">About</span><span class="hi">परिचय</span></a>
+  <a href="#treatments" onclick="closeMobile()"><span class="en">Treatments</span><span class="hi">उपचार</span></a>
+  <a href="#why-us" onclick="closeMobile()"><span class="en">Why Us</span><span class="hi">क्यों चुनें</span></a>
+  <a href="#reviews" onclick="closeMobile()"><span class="en">Reviews</span><span class="hi">समीक्षा</span></a>
+  <a href="#gallery" onclick="closeMobile()"><span class="en">Gallery</span><span class="hi">गैलरी</span></a>
+  <a href="#location" onclick="closeMobile()"><span class="en">Location</span><span class="hi">स्थान</span></a>
+  <div class="mobile-menu-actions">
+    <a href="tel:+919324377199" class="btn-primary" style="font-size:0.9rem;padding:12px 24px;">
+      <i class="ph ph-phone"></i> <span class="en">Call Now</span><span class="hi">अभी कॉल करें</span>
+    </a>
+  </div>
+</div>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-bg-orb"></div>
+  <div class="hero-bg-orb"></div>
+  <div class="hero-bg-orb"></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-badge">
+          <i class="ph-fill ph-seal-check"></i>
+          <span class="en">Trusted by 10,000+ Patients in Mumbai</span>
+          <span class="hi">मुंबई में 10,000+ मरीज़ों द्वारा विश्वसनीय</span>
+        </div>
+        <h1 class="hero-title">
+          <span class="en">Your Skin Deserves <span class="accent">Expert Care</span></span>
+          <span class="hi">आपकी त्वचा को <span class="accent">विशेषज्ञ देखभाल</span> की ज़रूरत है</span>
+        </h1>
+        <p class="hero-subtitle">
+          <span class="en">Family Health & Cosmetic Skin Clinic</span>
+          <span class="hi">फैमिली हेल्थ एवं कॉस्मेटिक स्किन क्लिनिक</span>
+        </p>
+        <p class="hero-desc">
+          <span class="en">Specialist in Acne, PCOD treatment, Skin Brightening, Laser, PRP, Chemical Peels, and advanced dermatological solutions. Experience personalized skin care with the latest technology.</span>
+          <span class="hi">मुहांसे, PCOD उपचार, स्किन ब्राइटनिंग, लेज़र, PRP, केमिकल पील्स, और उन्नत त्वचा विज्ञान समाधानों में विशेषज्ञ। नवीनतम तकनीक के साथ व्यक्तिगत त्वचा देखभाल का अनुभव करें।</span>
+        </p>
+        <div class="hero-actions">
+          <a href="tel:+919324377199" class="btn-primary">
+            <i class="ph ph-phone-call"></i>
+            <span class="en">Book Appointment</span><span class="hi">अपॉइंटमेंट बुक करें</span>
+          </a>
+          <a href="#treatments" class="btn-secondary">
+            <i class="ph ph-sparkle"></i>
+            <span class="en">View Treatments</span><span class="hi">उपचार देखें</span>
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num">15+</div>
+            <div class="hero-stat-label"><span class="en">Years Experience</span><span class="hi">वर्षों का अनुभव</span></div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">10K+</div>
+            <div class="hero-stat-label"><span class="en">Happy Patients</span><span class="hi">खुश मरीज़</span></div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num">20+</div>
+            <div class="hero-stat-label"><span class="en">Treatments</span><span class="hi">उपचार</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-image-wrapper">
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=750&fit=crop&crop=faces" alt="Dr. Reeta Tari Clinic" loading="eager">
+        </div>
+        <div class="hero-float-card card-rating">
+          <div>
+            <div class="card-rating-score">4.8</div>
+            <div class="card-rating-stars">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star-half"></i>
+            </div>
+          </div>
+          <div>
+            <div class="card-rating-text"><span class="en">120+ Google Reviews</span><span class="hi">120+ गूगल समीक्षा</span></div>
+          </div>
+        </div>
+        <div class="hero-float-card card-patients">
+          <div class="card-patients-num">10K+</div>
+          <div class="card-patients-label"><span class="en">Patients Treated</span><span class="hi">उपचारित मरीज़</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TRUST MARQUEE ═══════════════════ -->
+<div class="trust-bar">
+  <div class="marquee" id="marquee">
+    <div class="marquee-item"><i class="ph-fill ph-seal-check"></i> <span class="en">Certified Dermatologist</span><span class="hi">प्रमाणित त्वचा विशेषज्ञ</span></div>
+    <div class="marquee-item"><i class="ph-fill ph-star"></i> <span class="en">4.8★ Google Rating</span><span class="hi">4.8★ गूगल रेटिंग</span></div>
+    <div class="marquee-item"><i class="ph-fill ph-shield-check"></i> <span class="en">Safe & Hygienic Clinic</span><span class="hi">सुरक्षित और स्वच्छ क्लिनिक</span></div>
+    <div class="marquee-item"><i class="ph-fill ph-heart"></i> <span class="en">Personalized Treatment Plans</span><span class="hi">व्यक्तिगत उपचार योजनाएं</span></div>
+    <div class="marquee-item"><i class="ph-fill ph-lightning"></i> <span class="en">Latest Laser Technology</span><span class="hi">नवीनतम लेज़र तकनीक</span></div>
+    <div class="marquee-item"><i class="ph-fill ph-users"></i> <span class="en">10,000+ Patients Treated</span><span class="hi">10,000+ मरीज़ उपचारित</span></div>
+    <div class="marquee-item"><i class="ph-fill ph-clock"></i> <span class="en">15+ Years Experience</span><span class="hi">15+ वर्षों का अनुभव</span></div>
+    <!-- Duplicate for seamless scroll -->
+    <div class="marquee-item"><i class="ph-fill ph-seal-check"></i> <span class="en">Certified Dermatologist</span><span class="hi">प्रमाणित त्वचा विशेषज्ञ</span></div>
+    <div class="marquee-item"><i class="ph-fill ph-star"></i> <span class="en">4.8★ Google Rating</span><span class="hi">4.8★ गूगल रेटिंग</span></div>
+    <div class="marquee-item"><i class="ph-fill ph-shield-check"></i> <span class="en">Safe & Hygienic Clinic</span><span class="hi">सुरक्षित और स्वच्छ क्लिनिक</span></div>
+    <div class="marquee-item"><i class="ph-fill ph-heart"></i> <span class="en">Personalized Treatment Plans</span><span class="hi">व्यक्तिगत उपचार योजनाएं</span></div>
+    <div class="marquee-item"><i class="ph-fill ph-lightning"></i> <span class="en">Latest Laser Technology</span><span class="hi">नवीनतम लेज़र तकनीक</span></div>
+    <div class="marquee-item"><i class="ph-fill ph-users"></i> <span class="en">10,000+ Patients Treated</span><span class="hi">10,000+ मरीज़ उपचारित</span></div>
+    <div class="marquee-item"><i class="ph-fill ph-clock"></i> <span class="en">15+ Years Experience</span><span class="hi">15+ वर्षों का अनुभव</span></div>
+  </div>
+</div>
+
+<!-- ═══════════════════ ABOUT ═══════════════════ -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image reveal-left">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=600&h=750&fit=crop" alt="Dr. Reeta Tari" loading="lazy">
+        <div class="about-image-badge">
+          <div class="about-badge-icon"><i class="ph ph-certificate"></i></div>
+          <div class="about-badge-text">
+            <h4><span class="en">ACNE & PCOD Specialist</span><span class="hi">ACNE और PCOD विशेषज्ञ</span></h4>
+            <p><span class="en">15+ years of expertise</span><span class="hi">15+ वर्षों की विशेषज्ञता</span></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-right">
+        <div class="about-label"><span class="en">About Dr. Reeta Tari</span><span class="hi">डॉ. रीता तारी के बारे में</span></div>
+        <h2 class="about-title">
+          <span class="en">Dedicated to Your Skin's Health & Beauty</span>
+          <span class="hi">आपकी त्वचा के स्वास्थ्य और सुंदरता के लिए समर्पित</span>
+        </h2>
+        <p class="about-text">
+          <span class="en">Dr. Reeta Tari is a renowned dermatologist and cosmetologist with over 15 years of experience in treating skin, hair, and cosmetic concerns. Her clinic in Kandivali West, Mumbai, is equipped with the latest technology and provides personalized treatment plans for every patient.</span>
+          <span class="hi">डॉ. रीता तारी एक प्रसिद्ध त्वचा विशेषज्ञ और कॉस्मेटोलॉजिस्ट हैं जिनके पास त्वचा, बालों और कॉस्मेटिक समस्याओं के इलाज में 15 वर्षों से अधिक का अनुभव है। कांदिवली पश्चिम, मुंबई में उनका क्लिनिक नवीनतम तकनीक से सुसज्जित है और हर मरीज़ के लिए व्यक्तिगत उपचार योजनाएं प्रदान करता है।</span>
+        </p>
+        <p class="about-text">
+          <span class="en">Specializing in Acne and PCOD treatment, she combines advanced medical science with a compassionate, patient-first approach. Whether you're dealing with persistent acne, pigmentation, hair fall, or seeking cosmetic enhancement, Dr. Tari provides solutions that truly work.</span>
+          <span class="hi">मुहांसे और PCOD उपचार में विशेषज्ञता रखते हुए, वे उन्नत चिकित्सा विज्ञान को दयालु, मरीज़-प्रथम दृष्टिकोण के साथ जोड़ती हैं। चाहे आप लगातार मुहांसों, पिगमेंटेशन, बालों के झड़ने से जूझ रहे हों, या कॉस्मेटिक सुधार चाहते हों, डॉ. तारी ऐसे समाधान प्रदान करती हैं जो वास्तव में काम करते हैं।</span>
+        </p>
+
+        <div class="about-highlights">
+          <div class="about-highlight">
+            <i class="ph-fill ph-check-circle"></i>
+            <span><span class="en">Advanced Laser Technology</span><span class="hi">उन्नत लेज़र तकनीक</span></span>
+          </div>
+          <div class="about-highlight">
+            <i class="ph-fill ph-check-circle"></i>
+            <span><span class="en">PCOD & Hormonal Expert</span><span class="hi">PCOD और हार्मोनल विशेषज्ञ</span></span>
+          </div>
+          <div class="about-highlight">
+            <i class="ph-fill ph-check-circle"></i>
+            <span><span class="en">FDA Approved Treatments</span><span class="hi">FDA अनुमोदित उपचार</span></span>
+          </div>
+          <div class="about-highlight">
+            <i class="ph-fill ph-check-circle"></i>
+            <span><span class="en">Painless Procedures</span><span class="hi">दर्दरहित प्रक्रियाएं</span></span>
+          </div>
+        </div>
+
+        <a href="tel:+919324377199" class="btn-primary">
+          <i class="ph ph-phone-call"></i>
+          <span class="en">Consult Dr. Tari</span><span class="hi">डॉ. तारी से परामर्श करें</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TREATMENTS ═══════════════════ -->
+<section class="section section-alt" id="treatments">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="en">Our Treatments</span><span class="hi">हमारे उपचार</span></div>
+      <h2 class="section-title">
+        <span class="en">Comprehensive Skin & Hair Solutions</span>
+        <span class="hi">संपूर्ण त्वचा एवं बाल समाधान</span>
+      </h2>
+      <p class="section-desc">
+        <span class="en">From acne treatment to advanced cosmetic procedures, we offer a full range of dermatological services tailored to your needs.</span>
+        <span class="hi">मुहांसे के उपचार से लेकर उन्नत कॉस्मेटिक प्रक्रियाओं तक, हम आपकी ज़रूरतों के अनुसार त्वचा विज्ञान सेवाओं की पूरी श्रृंखला प्रदान करते हैं।</span>
+      </p>
+    </div>
+
+    <div class="treatments-grid stagger-children">
+      <div class="treatment-card reveal tilt-card">
+        <div class="treatment-icon"><i class="ph ph-sparkle"></i></div>
+        <h3><span class="en">Skin Brightening & Fairness</span><span class="hi">स्किन ब्राइटनिंग और फेयरनेस</span></h3>
+        <p><span class="en">Advanced brightening treatments to even out skin tone and bring a natural radiance to your complexion.</span><span class="hi">त्वचा की टोन को समान करने और आपके रंग में प्राकृतिक चमक लाने के लिए उन्नत ब्राइटनिंग उपचार।</span></p>
+      </div>
+      <div class="treatment-card reveal tilt-card">
+        <div class="treatment-icon"><i class="ph ph-drop-half-bottom"></i></div>
+        <h3><span class="en">Acne & Acne Scars</span><span class="hi">मुहांसे और मुहांसों के निशान</span></h3>
+        <p><span class="en">Specialized treatment for all types of acne and scarring using medical-grade techniques and products.</span><span class="hi">चिकित्सा-स्तरीय तकनीकों और उत्पादों का उपयोग करके सभी प्रकार के मुहांसों और निशानों के लिए विशेष उपचार।</span></p>
+      </div>
+      <div class="treatment-card reveal tilt-card">
+        <div class="treatment-icon"><i class="ph ph-sun-dim"></i></div>
+        <h3><span class="en">Pigmentation & Melasma</span><span class="hi">पिगमेंटेशन और मेलास्मा</span></h3>
+        <p><span class="en">Targeted treatments to reduce dark spots, hyperpigmentation, and melasma for a clear, even-toned skin.</span><span class="hi">साफ, समान-टोन वाली त्वचा के लिए काले धब्बों, हाइपरपिगमेंटेशन और मेलास्मा को कम करने के लिए लक्षित उपचार।</span></p>
+      </div>
+      <div class="treatment-card reveal tilt-card">
+        <div class="treatment-icon"><i class="ph ph-timer"></i></div>
+        <h3><span class="en">Anti-Ageing</span><span class="hi">एंटी-एजिंग</span></h3>
+        <p><span class="en">Turn back the clock with advanced anti-ageing procedures including fillers, radiofrequency, and skin tightening.</span><span class="hi">फिलर्स, रेडियोफ्रीक्वेंसी और स्किन टाइटनिंग सहित उन्नत एंटी-एजिंग प्रक्रियाओं से अपनी उम्र को पीछे मोड़ें।</span></p>
+      </div>
+      <div class="treatment-card reveal tilt-card">
+        <div class="treatment-icon"><i class="ph ph-flask"></i></div>
+        <h3><span class="en">Chemical Peels</span><span class="hi">केमिकल पील्स</span></h3>
+        <p><span class="en">Professional-grade chemical peels to exfoliate, rejuvenate, and transform your skin texture.</span><span class="hi">आपकी त्वचा की बनावट को एक्सफोलिएट, पुनर्जीवित और रूपांतरित करने के लिए पेशेवर-ग्रेड केमिकल पील्स।</span></p>
+      </div>
+      <div class="treatment-card reveal tilt-card">
+        <div class="treatment-icon"><i class="ph ph-syringe"></i></div>
+        <h3><span class="en">PRP & Microneedling</span><span class="hi">PRP और माइक्रोनीडलिंग</span></h3>
+        <p><span class="en">Platelet Rich Plasma therapy and microneedling for skin rejuvenation, scar treatment, and hair restoration.</span><span class="hi">त्वचा पुनर्जीवन, निशान उपचार और बाल बहाली के लिए प्लेटलेट रिच प्लाज़्मा थेरेपी और माइक्रोनीडलिंग।</span></p>
+      </div>
+      <div class="treatment-card reveal tilt-card">
+        <div class="treatment-icon"><i class="ph ph-shooting-star"></i></div>
+        <h3><span class="en">Laser Treatments</span><span class="hi">लेज़र उपचार</span></h3>
+        <p><span class="en">State-of-the-art laser treatments for hair removal, skin resurfacing, tattoo removal, and more.</span><span class="hi">बालों को हटाने, स्किन रिसर्फेसिंग, टैटू हटाने और अधिक के लिए अत्याधुनिक लेज़र उपचार।</span></p>
+      </div>
+      <div class="treatment-card reveal tilt-card">
+        <div class="treatment-icon"><i class="ph ph-hair-dryer"></i></div>
+        <h3><span class="en">Hair Fall & Scalp Treatment</span><span class="hi">बालों का झड़ना और स्कैल्प उपचार</span></h3>
+        <p><span class="en">Comprehensive solutions for hair fall, alopecia, dry scalp, dandruff, and hair thinning with PRP and more.</span><span class="hi">बालों के झड़ने, एलोपेसिया, सूखी खोपड़ी, रूसी और बालों के पतले होने के लिए PRP और अन्य के साथ व्यापक समाधान।</span></p>
+      </div>
+      <div class="treatment-card reveal tilt-card">
+        <div class="treatment-icon"><i class="ph ph-gender-female"></i></div>
+        <h3><span class="en">PCOD Treatment</span><span class="hi">PCOD उपचार</span></h3>
+        <p><span class="en">Specialized hormonal and dermatological approach to managing PCOD-related skin and hair issues effectively.</span><span class="hi">PCOD से संबंधित त्वचा और बालों की समस्याओं को प्रभावी ढंग से प्रबंधित करने के लिए विशेष हार्मोनल और त्वचा संबंधी दृष्टिकोण।</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ WHY CHOOSE US ═══════════════════ -->
+<section class="section" id="why-us">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="en">Why Choose Us</span><span class="hi">हमें क्यों चुनें</span></div>
+      <h2 class="section-title">
+        <span class="en">Your Trust, Our Commitment</span>
+        <span class="hi">आपका विश्वास, हमारी प्रतिबद्धता</span>
+      </h2>
+      <p class="section-desc">
+        <span class="en">We combine expert care, advanced technology, and a compassionate approach to deliver the best results for your skin.</span>
+        <span class="hi">हम आपकी त्वचा के लिए सर्वोत्तम परिणाम देने के लिए विशेषज्ञ देखभाल, उन्नत तकनीक और दयालु दृष्टिकोण को जोड़ते हैं।</span>
+      </p>
+    </div>
+
+    <div class="why-grid stagger-children">
+      <div class="why-card reveal tilt-card">
+        <div class="why-icon"><i class="ph ph-medal"></i></div>
+        <h3><span class="en">15+ Years of Expertise</span><span class="hi">15+ वर्षों की विशेषज्ञता</span></h3>
+        <p><span class="en">Over a decade of experience in dermatology and cosmetology, treating thousands of patients successfully.</span><span class="hi">त्वचा विज्ञान और कॉस्मेटोलॉजी में एक दशक से अधिक का अनुभव, हज़ारों मरीज़ों का सफल उपचार।</span></p>
+      </div>
+      <div class="why-card reveal tilt-card">
+        <div class="why-icon"><i class="ph ph-atom"></i></div>
+        <h3><span class="en">Advanced Technology</span><span class="hi">उन्नत तकनीक</span></h3>
+        <p><span class="en">State-of-the-art equipment including lasers, PRP systems, and radiofrequency devices for optimal results.</span><span class="hi">इष्टतम परिणामों के लिए लेज़र, PRP सिस्टम और रेडियोफ्रीक्वेंसी उपकरणों सहित अत्याधुनिक उपकरण।</span></p>
+      </div>
+      <div class="why-card reveal tilt-card">
+        <div class="why-icon"><i class="ph ph-heart-half"></i></div>
+        <h3><span class="en">Patient-First Approach</span><span class="hi">मरीज़-प्रथम दृष्टिकोण</span></h3>
+        <p><span class="en">Every treatment plan is personalized. We listen, understand, and create solutions that fit your unique skin needs.</span><span class="hi">हर उपचार योजना व्यक्तिगत है। हम सुनते हैं, समझते हैं, और आपकी अनूठी त्वचा की ज़रूरतों के अनुसार समाधान बनाते हैं।</span></p>
+      </div>
+      <div class="why-card reveal tilt-card">
+        <div class="why-icon"><i class="ph ph-shield-check"></i></div>
+        <h3><span class="en">Safe & Hygienic</span><span class="hi">सुरक्षित और स्वच्छ</span></h3>
+        <p><span class="en">Our clinic maintains the highest standards of hygiene and safety, ensuring a comfortable and clean environment.</span><span class="hi">हमारा क्लिनिक स्वच्छता और सुरक्षा के उच्चतम मानकों को बनाए रखता है, एक आरामदायक और स्वच्छ वातावरण सुनिश्चित करता है।</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ TESTIMONIALS ═══════════════════ -->
+<section class="section section-alt" id="reviews">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="en">Patient Reviews</span><span class="hi">मरीज़ समीक्षा</span></div>
+      <h2 class="section-title">
+        <span class="en">What Our Patients Say</span>
+        <span class="hi">हमारे मरीज़ क्या कहते हैं</span>
+      </h2>
+      <p class="section-desc">
+        <span class="en">Real stories from real patients. Rated 4.8 out of 5 on Google with 120+ verified reviews.</span>
+        <span class="hi">असली मरीज़ों की असली कहानियां। 120+ सत्यापित समीक्षाओं के साथ Google पर 5 में से 4.8 रेटिंग।</span>
+      </p>
+    </div>
+
+    <div class="testimonials-slider reveal">
+      <div class="testimonials-track" id="testimonialsTrack">
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+          </div>
+          <p class="testimonial-text">
+            <span class="en">"Clinic is hygienic and well maintained and the staff is very helpful. Dr. Tari really takes time to understand your skin concerns and provides the best treatment."</span>
+            <span class="hi">"क्लिनिक स्वच्छ और अच्छी तरह से रखा गया है और स्टाफ बहुत मददगार है। डॉ. तारी वास्तव में आपकी त्वचा की चिंताओं को समझने में समय लेती हैं और सर्वोत्तम उपचार प्रदान करती हैं।"</span>
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">NY</div>
+            <div>
+              <div class="testimonial-name">Neelam Yadav</div>
+              <div class="testimonial-role"><span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+          </div>
+          <p class="testimonial-text">
+            <span class="en">"Good experience & good service. The treatment for my pigmentation was very effective. Highly recommend Dr. Reeta Tari for any skin concerns!"</span>
+            <span class="hi">"अच्छा अनुभव और अच्छी सेवा। मेरे पिगमेंटेशन के लिए उपचार बहुत प्रभावी था। किसी भी त्वचा संबंधी चिंता के लिए डॉ. रीता तारी की अत्यधिक सिफारिश करता हूं!"</span>
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">VS</div>
+            <div>
+              <div class="testimonial-name">Vikas Suryawanshi</div>
+              <div class="testimonial-role"><span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+          </div>
+          <p class="testimonial-text">
+            <span class="en">"My acne issue has been solved and skin is getting better! Dr. Tari's treatment for PCOD-related acne was life-changing. I feel so much more confident now."</span>
+            <span class="hi">"मेरी मुहांसों की समस्या हल हो गई है और त्वचा बेहतर हो रही है! PCOD से संबंधित मुहांसों के लिए डॉ. तारी का उपचार जीवन बदलने वाला था। अब मुझे बहुत अधिक आत्मविश्वास महसूस होता है।"</span>
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">SV</div>
+            <div>
+              <div class="testimonial-name">Sarika Vani</div>
+              <div class="testimonial-role"><span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star-half"></i>
+          </div>
+          <p class="testimonial-text">
+            <span class="en">"I've been visiting Dr. Tari for my hair fall treatment and the results have been amazing. PRP sessions really helped me regain confidence in my hair."</span>
+            <span class="hi">"मैं अपने बालों के झड़ने के उपचार के लिए डॉ. तारी के पास जा रहा हूं और परिणाम अद्भुत रहे हैं। PRP सत्रों ने वास्तव में मुझे अपने बालों में आत्मविश्वास वापस पाने में मदद की।"</span>
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">RP</div>
+            <div>
+              <div class="testimonial-name">Rajesh Patil</div>
+              <div class="testimonial-role"><span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-stars">
+            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+          </div>
+          <p class="testimonial-text">
+            <span class="en">"The chemical peel treatment was fantastic! My dark spots have reduced significantly. The clinic environment is very professional and calming."</span>
+            <span class="hi">"केमिकल पील उपचार शानदार था! मेरे काले धब्बे काफी कम हो गए हैं। क्लिनिक का वातावरण बहुत पेशेवर और शांत है।"</span>
+          </p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">PM</div>
+            <div>
+              <div class="testimonial-name">Priya Mehta</div>
+              <div class="testimonial-role"><span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonials-nav">
+        <button onclick="slideTestimonials(-1)" aria-label="Previous"><i class="ph ph-caret-left"></i></button>
+        <button onclick="slideTestimonials(1)" aria-label="Next"><i class="ph ph-caret-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ GALLERY ═══════════════════ -->
+<section class="section" id="gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="en">Clinic Gallery</span><span class="hi">क्लिनिक गैलरी</span></div>
+      <h2 class="section-title">
+        <span class="en">Step Inside Our Clinic</span>
+        <span class="hi">हमारे क्लिनिक में आइए</span>
+      </h2>
+      <p class="section-desc">
+        <span class="en">A modern, hygienic, and welcoming environment designed for your comfort and care.</span>
+        <span class="hi">आपके आराम और देखभाल के लिए डिज़ाइन किया गया एक आधुनिक, स्वच्छ और स्वागत योग्य वातावरण।</span>
+      </p>
+    </div>
+
+    <div class="gallery-grid stagger-children">
+      <div class="gallery-item reveal-scale">
+        <img src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=600&h=450&fit=crop" alt="Clinic Interior" loading="lazy">
+        <div class="gallery-overlay"><span><span class="en">Treatment Room</span><span class="hi">उपचार कक्ष</span></span></div>
+      </div>
+      <div class="gallery-item reveal-scale">
+        <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&h=450&fit=crop" alt="Clinic Lobby" loading="lazy">
+        <div class="gallery-overlay"><span><span class="en">Reception Area</span><span class="hi">स्वागत क्षेत्र</span></span></div>
+      </div>
+      <div class="gallery-item reveal-scale">
+        <img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?w=600&h=450&fit=crop" alt="Equipment" loading="lazy">
+        <div class="gallery-overlay"><span><span class="en">Modern Equipment</span><span class="hi">आधुनिक उपकरण</span></span></div>
+      </div>
+      <div class="gallery-item reveal-scale">
+        <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=600&h=450&fit=crop" alt="Skincare Products" loading="lazy">
+        <div class="gallery-overlay"><span><span class="en">Premium Products</span><span class="hi">प्रीमियम उत्पाद</span></span></div>
+      </div>
+      <div class="gallery-item reveal-scale">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&h=450&fit=crop" alt="Consultation" loading="lazy">
+        <div class="gallery-overlay"><span><span class="en">Consultation</span><span class="hi">परामर्श</span></span></div>
+      </div>
+      <div class="gallery-item reveal-scale">
+        <img src="https://images.unsplash.com/photo-1612532275214-e4ca76d0e4d1?w=600&h=450&fit=crop" alt="Laser Treatment" loading="lazy">
+        <div class="gallery-overlay"><span><span class="en">Laser Technology</span><span class="hi">लेज़र तकनीक</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ LOCATION ═══════════════════ -->
+<section class="section section-alt" id="location">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label"><span class="en">Visit Us</span><span class="hi">हमसे मिलें</span></div>
+      <h2 class="section-title">
+        <span class="en">Find Our Clinic</span>
+        <span class="hi">हमारा क्लिनिक खोजें</span>
+      </h2>
+    </div>
+
+    <div class="location-grid">
+      <div class="location-map reveal-left">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.5!2d72.82!3d19.2!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTnCsDEyJzAwLjAiTiA3MsKwNDknMTIuMCJF!5e0!3m2!1sen!2sin!4v1" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Clinic Location"></iframe>
+      </div>
+      <div class="location-info reveal-right">
+        <div class="location-item">
+          <div class="location-item-icon"><i class="ph ph-map-pin"></i></div>
+          <div>
+            <h4><span class="en">Address</span><span class="hi">पता</span></h4>
+            <p><span class="en">Shop No. 3, Gyandarshan CHS, Babrekar Nagar, Charkop, Kandivali West, Mumbai – 400067</span><span class="hi">दुकान नंबर 3, ज्ञानदर्शन CHS, बाब्रेकर नगर, चारकोप, कांदिवली पश्चिम, मुंबई – 400067</span></p>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="location-item-icon"><i class="ph ph-phone"></i></div>
+          <div>
+            <h4><span class="en">Phone</span><span class="hi">फ़ोन</span></h4>
+            <p><a href="tel:+919324377199" style="color:var(--accent);font-weight:600;">+91 93243 77199</a></p>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="location-item-icon"><i class="ph ph-clock"></i></div>
+          <div>
+            <h4><span class="en">Clinic Hours</span><span class="hi">क्लिनिक समय</span></h4>
+            <p><span class="en">Monday – Saturday: 10:30 AM – 7:30 PM</span><span class="hi">सोमवार – शनिवार: सुबह 10:30 – शाम 7:30</span><br><span class="en">Sunday: Closed</span><span class="hi">रविवार: बंद</span></p>
+          </div>
+        </div>
+        <div class="location-item">
+          <div class="location-item-icon"><i class="ph ph-navigation-arrow"></i></div>
+          <div>
+            <h4><span class="en">Landmark</span><span class="hi">लैंडमार्क</span></h4>
+            <p><span class="en">Near Oscar Hospital, Charkop Industrial Estate, Kandivali West</span><span class="hi">ऑस्कर हॉस्पिटल के पास, चारकोप इंडस्ट्रियल एस्टेट, कांदिवली पश्चिम</span></p>
+          </div>
+        </div>
+        <a href="https://maps.google.com/?q=Dr+Reeta+Tari+Kandivali+West+Mumbai" target="_blank" class="btn-primary" style="align-self:flex-start;">
+          <i class="ph ph-map-pin-line"></i>
+          <span class="en">Get Directions</span><span class="hi">दिशा-निर्देश प्राप्त करें</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CTA SECTION ═══════════════════ -->
+<section class="section cta-section">
+  <div class="container">
+    <div class="cta-content reveal">
+      <h2>
+        <span class="en">Ready for Your Skin Transformation?</span>
+        <span class="hi">अपनी त्वचा के रूपांतरण के लिए तैयार हैं?</span>
+      </h2>
+      <p>
+        <span class="en">Book your consultation with Dr. Reeta Tari today and take the first step towards healthier, glowing skin.</span>
+        <span class="hi">आज ही डॉ. रीता तारी के साथ अपना परामर्श बुक करें और स्वस्थ, चमकती त्वचा की ओर पहला कदम बढ़ाएं।</span>
+      </p>
+      <div class="cta-buttons">
+        <a href="tel:+919324377199" class="btn-white">
+          <i class="ph ph-phone-call"></i>
+          <span class="en">Call Now</span><span class="hi">अभी कॉल करें</span>
+        </a>
+        <a href="https://wa.me/919324377199?text=Hello%20Dr.%20Tari%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="btn-outline-white">
+          <i class="ph ph-whatsapp-logo"></i>
+          <span class="en">WhatsApp Us</span><span class="hi">व्हाट्सएप करें</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="margin-bottom:4px;">
+          <div class="nav-logo-icon"><i class="ph ph-leaf"></i></div>
+          <div class="nav-logo-text">
+            Dr. Reeta Tari
+            <small><span class="en">Skin & Cosmetic Clinic</span><span class="hi">त्वचा एवं कॉस्मेटिक क्लिनिक</span></small>
+          </div>
+        </div>
+        <p>
+          <span class="en">Family Health & Cosmetic Skin Clinic — your trusted destination for advanced skin, hair, and cosmetic treatments in Kandivali West, Mumbai.</span>
+          <span class="hi">फैमिली हेल्थ एवं कॉस्मेटिक स्किन क्लिनिक — कांदिवली पश्चिम, मुंबई में उन्नत त्वचा, बालों और कॉस्मेटिक उपचार के लिए आपका विश्वसनीय गंतव्य।</span>
+        </p>
+        <div class="footer-social">
+          <a href="#" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+          <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+          <a href="#" aria-label="YouTube"><i class="ph ph-youtube-logo"></i></a>
+          <a href="https://wa.me/919324377199" aria-label="WhatsApp"><i class="ph ph-whatsapp-logo"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4><span class="en">Quick Links</span><span class="hi">त्वरित लिंक</span></h4>
+        <a href="#about"><span class="en">About</span><span class="hi">परिचय</span></a>
+        <a href="#treatments"><span class="en">Treatments</span><span class="hi">उपचार</span></a>
+        <a href="#reviews"><span class="en">Reviews</span><span class="hi">समीक्षा</span></a>
+        <a href="#gallery"><span class="en">Gallery</span><span class="hi">गैलरी</span></a>
+        <a href="#location"><span class="en">Location</span><span class="hi">स्थान</span></a>
+      </div>
+
+      <div class="footer-col">
+        <h4><span class="en">Treatments</span><span class="hi">उपचार</span></h4>
+        <a href="#treatments"><span class="en">Acne Treatment</span><span class="hi">मुहांसे उपचार</span></a>
+        <a href="#treatments"><span class="en">Skin Brightening</span><span class="hi">स्किन ब्राइटनिंग</span></a>
+        <a href="#treatments"><span class="en">PRP Therapy</span><span class="hi">PRP थेरेपी</span></a>
+        <a href="#treatments"><span class="en">Laser Treatment</span><span class="hi">लेज़र उपचार</span></a>
+        <a href="#treatments"><span class="en">Hair Fall</span><span class="hi">बालों का झड़ना</span></a>
+      </div>
+
+      <div class="footer-col">
+        <h4><span class="en">Contact</span><span class="hi">संपर्क</span></h4>
+        <a href="tel:+919324377199"><i class="ph ph-phone" style="margin-right:6px;"></i>+91 93243 77199</a>
+        <a href="https://wa.me/919324377199"><i class="ph ph-whatsapp-logo" style="margin-right:6px;"></i>WhatsApp</a>
+        <a href="#location"><i class="ph ph-map-pin" style="margin-right:6px;"></i><span class="en">Kandivali West, Mumbai</span><span class="hi">कांदिवली पश्चिम, मुंबई</span></a>
+        <a href="#"><i class="ph ph-clock" style="margin-right:6px;"></i>10:30 AM – 7:30 PM</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Dr. Reeta Tari. <span class="en">All rights reserved.</span><span class="hi">सर्वाधिकार सुरक्षित।</span></p>
+      <p><span class="en">Designed with</span><span class="hi">इसके साथ डिज़ाइन किया गया</span> <i class="ph-fill ph-heart" style="color:var(--accent);"></i> <span class="en">for better skin care</span><span class="hi">बेहतर त्वचा देखभाल के लिए</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════ WHATSAPP FAB ═══════════════════ -->
+<a href="https://wa.me/919324377199?text=Hello%20Dr.%20Tari%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="whatsapp-fab" aria-label="Chat on WhatsApp">
+  <i class="ph-fill ph-whatsapp-logo"></i>
+  <span class="tooltip"><span class="en">Chat with us!</span><span class="hi">हमसे चैट करें!</span></span>
+</a>
+
+<!-- ═══════════════════ BACK TO TOP ═══════════════════ -->
+<button class="back-to-top" id="backToTop" aria-label="Back to Top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="ph-bold ph-caret-up"></i>
+</button>
+
+<!-- ═══════════════════ JAVASCRIPT ═══════════════════ -->
+<script>
+/* ─── THEME TOGGLE ─── */
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.getElementById('themeIcon');
+const html = document.documentElement;
+
+function setTheme(t) {
+  html.setAttribute('data-theme', t);
+  themeIcon.className = t === 'dark' ? 'ph ph-sun' : 'ph ph-moon';
+  try { localStorage.setItem('theme', t); } catch(e) {}
+}
+
+themeToggle.addEventListener('click', () => {
+  setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+try {
+  const saved = localStorage.getItem('theme');
+  if (saved) setTheme(saved);
+} catch(e) {}
+
+/* ─── LANGUAGE TOGGLE ─── */
+const langToggle = document.getElementById('langToggle');
+
+function setLang(l) {
+  html.setAttribute('data-lang', l);
+  try { localStorage.setItem('lang', l); } catch(e) {}
+}
+
+langToggle.addEventListener('click', () => {
+  setLang(html.getAttribute('data-lang') === 'en' ? 'hi' : 'en');
+});
+
+try {
+  const savedLang = localStorage.getItem('lang');
+  if (savedLang) setLang(savedLang);
+} catch(e) {}
+
+/* ─── NAVBAR SCROLL ─── */
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+  document.getElementById('backToTop').classList.toggle('visible', window.scrollY > 600);
+}, { passive: true });
+
+/* ─── HAMBURGER ─── */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('open');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+
+function closeMobile() {
+  hamburger.classList.remove('active');
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ─── SCROLL REVEAL ─── */
+const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+revealElements.forEach(el => revealObserver.observe(el));
+
+/* ─── 3D TILT EFFECT ─── */
+document.querySelectorAll('.tilt-card').forEach(card => {
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = (y - centerY) / centerY * -5;
+    const rotateY = (x - centerX) / centerX * 5;
+    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-8px)`;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+/* ─── TESTIMONIALS SLIDER ─── */
+let testimonialIndex = 0;
+const track = document.getElementById('testimonialsTrack');
+
+function slideTestimonials(dir) {
+  const cards = track.querySelectorAll('.testimonial-card');
+  const cardWidth = cards[0].offsetWidth + 24;
+  let maxIndex;
+  
+  if (window.innerWidth <= 768) {
+    maxIndex = cards.length - 1;
+  } else if (window.innerWidth <= 1024) {
+    maxIndex = cards.length - 2;
+  } else {
+    maxIndex = cards.length - 3;
+  }
+  
+  testimonialIndex = Math.max(0, Math.min(maxIndex, testimonialIndex + dir));
+  track.style.transform = `translateX(-${testimonialIndex * cardWidth}px)`;
+}
+
+/* ─── COUNTER ANIMATION ─── */
+const counters = document.querySelectorAll('.hero-stat-num, .card-patients-num');
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const text = el.textContent;
+      const match = text.match(/(\d+)/);
+      if (match) {
+        const target = parseInt(match[1]);
+        const suffix = text.replace(match[1], '');
+        let current = 0;
+        const step = Math.ceil(target / 50);
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            current = target;
+            clearInterval(timer);
+          }
+          el.textContent = current + suffix;
+        }, 30);
+      }
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+counters.forEach(c => counterObserver.observe(c));
+
+/* ─── SMOOTH PARALLAX ON HERO ORBS ─── */
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  document.querySelectorAll('.hero-bg-orb').forEach((orb, i) => {
+    const speed = (i + 1) * 0.08;
+    orb.style.transform = `translateY(${scrolled * speed}px)`;
+  });
+}, { passive: true });
+</script>
+
+</body>
+</html>
