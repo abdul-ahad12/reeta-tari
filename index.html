@@ -580,29 +580,6 @@ body::before {
   box-shadow: var(--shadow-md);
 }
 
-.hero-image-wrapper {
-  position: relative;
-  animation: fadeInUp 0.8s var(--ease-out-expo) 0.4s both;
-}
-
-.hero-image {
-  width: 100%;
-  max-width: 480px;
-  margin: 0 auto;
-  border-radius: 30px;
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  position: relative;
-  background: var(--bg-card);
-  aspect-ratio: 4/5;
-}
-
-.hero-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .hero-float-card {
   position: absolute;
   background: var(--bg-glass);
@@ -693,6 +670,274 @@ body::before {
 @keyframes fadeInUp {
   from { opacity: 0; transform: translateY(30px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* ═══════════════════════════════════════════
+   3D HERO ELEMENTS
+   ═══════════════════════════════════════════ */
+.hero-3d-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  perspective: 1200px;
+  overflow: hidden;
+}
+
+/* Floating 3D Cube */
+.hero-3d-cube {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  transform-style: preserve-3d;
+  animation: cubeRotate 18s infinite linear;
+  top: 18%;
+  right: 12%;
+}
+
+.hero-3d-cube .face {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 2px solid rgba(15, 185, 161, 0.25);
+  background: rgba(15, 185, 161, 0.04);
+  backdrop-filter: blur(4px);
+  border-radius: 8px;
+}
+
+.hero-3d-cube .face:nth-child(1) { transform: rotateY(0deg) translateZ(30px); }
+.hero-3d-cube .face:nth-child(2) { transform: rotateY(90deg) translateZ(30px); }
+.hero-3d-cube .face:nth-child(3) { transform: rotateY(180deg) translateZ(30px); }
+.hero-3d-cube .face:nth-child(4) { transform: rotateY(270deg) translateZ(30px); }
+.hero-3d-cube .face:nth-child(5) { transform: rotateX(90deg) translateZ(30px); }
+.hero-3d-cube .face:nth-child(6) { transform: rotateX(-90deg) translateZ(30px); }
+
+@keyframes cubeRotate {
+  0% { transform: rotateX(0deg) rotateY(0deg) translateY(0px); }
+  25% { transform: rotateX(90deg) rotateY(90deg) translateY(-20px); }
+  50% { transform: rotateX(180deg) rotateY(180deg) translateY(0px); }
+  75% { transform: rotateX(270deg) rotateY(270deg) translateY(-20px); }
+  100% { transform: rotateX(360deg) rotateY(360deg) translateY(0px); }
+}
+
+/* Floating 3D Octahedron */
+.hero-3d-octa {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  transform-style: preserve-3d;
+  animation: octaRotate 22s infinite linear;
+  bottom: 25%;
+  left: 8%;
+}
+
+.hero-3d-octa .tri {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 25px solid transparent;
+  border-right: 25px solid transparent;
+  border-bottom: 43px solid rgba(15, 185, 161, 0.12);
+  transform-origin: 50% 100%;
+}
+
+.hero-3d-octa .tri:nth-child(1) { transform: rotateY(0deg) rotateX(-35deg) translateZ(18px); }
+.hero-3d-octa .tri:nth-child(2) { transform: rotateY(90deg) rotateX(-35deg) translateZ(18px); }
+.hero-3d-octa .tri:nth-child(3) { transform: rotateY(180deg) rotateX(-35deg) translateZ(18px); }
+.hero-3d-octa .tri:nth-child(4) { transform: rotateY(270deg) rotateX(-35deg) translateZ(18px); }
+
+@keyframes octaRotate {
+  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) translateY(0px); }
+  33% { transform: rotateX(120deg) rotateY(120deg) rotateZ(40deg) translateY(-15px); }
+  66% { transform: rotateX(240deg) rotateY(240deg) rotateZ(-40deg) translateY(10px); }
+  100% { transform: rotateX(360deg) rotateY(360deg) rotateZ(0deg) translateY(0px); }
+}
+
+/* Floating 3D Ring */
+.hero-3d-ring {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border: 3px solid rgba(15, 185, 161, 0.15);
+  border-radius: 50%;
+  animation: ringRotate 15s infinite linear;
+  top: 60%;
+  right: 6%;
+  transform-style: preserve-3d;
+}
+
+.hero-3d-ring::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px solid rgba(245, 200, 66, 0.12);
+  border-radius: 50%;
+}
+
+@keyframes ringRotate {
+  0% { transform: rotateX(70deg) rotateY(0deg) translateY(0px); }
+  50% { transform: rotateX(70deg) rotateY(180deg) translateY(-25px); }
+  100% { transform: rotateX(70deg) rotateY(360deg) translateY(0px); }
+}
+
+/* Floating 3D Pyramid */
+.hero-3d-pyramid {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  transform-style: preserve-3d;
+  animation: pyramidFloat 20s infinite ease-in-out;
+  top: 35%;
+  left: 18%;
+}
+
+.hero-3d-pyramid .pyra-face {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 20px solid transparent;
+  border-right: 20px solid transparent;
+  border-bottom: 35px solid rgba(245, 200, 66, 0.1);
+  transform-origin: 50% 100%;
+}
+
+.hero-3d-pyramid .pyra-face:nth-child(1) { transform: rotateY(0deg) rotateX(-30deg) translateZ(12px); }
+.hero-3d-pyramid .pyra-face:nth-child(2) { transform: rotateY(120deg) rotateX(-30deg) translateZ(12px); }
+.hero-3d-pyramid .pyra-face:nth-child(3) { transform: rotateY(240deg) rotateX(-30deg) translateZ(12px); }
+
+@keyframes pyramidFloat {
+  0%, 100% { transform: rotateY(0deg) translateY(0px); }
+  25% { transform: rotateY(90deg) translateY(-18px); }
+  50% { transform: rotateY(180deg) translateY(-5px); }
+  75% { transform: rotateY(270deg) translateY(-22px); }
+}
+
+/* Floating Dots / Particles */
+.hero-3d-dots {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-dot {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.15;
+  animation: dotFloat 12s infinite ease-in-out;
+}
+
+.hero-dot:nth-child(1) { top: 12%; left: 25%; animation-delay: 0s; width: 8px; height: 8px; }
+.hero-dot:nth-child(2) { top: 70%; left: 15%; animation-delay: -3s; }
+.hero-dot:nth-child(3) { top: 30%; right: 25%; animation-delay: -6s; width: 5px; height: 5px; }
+.hero-dot:nth-child(4) { top: 80%; right: 20%; animation-delay: -9s; width: 10px; height: 10px; opacity: 0.08; }
+.hero-dot:nth-child(5) { top: 50%; left: 40%; animation-delay: -2s; width: 4px; height: 4px; }
+.hero-dot:nth-child(6) { top: 20%; right: 35%; animation-delay: -7s; }
+.hero-dot:nth-child(7) { bottom: 15%; left: 55%; animation-delay: -4s; width: 7px; height: 7px; }
+.hero-dot:nth-child(8) { top: 45%; right: 10%; animation-delay: -1s; width: 5px; height: 5px; }
+
+[data-theme="dark"] .hero-dot { opacity: 0.1; }
+
+@keyframes dotFloat {
+  0%, 100% { transform: translate(0, 0); opacity: 0.15; }
+  25% { transform: translate(15px, -20px); opacity: 0.25; }
+  50% { transform: translate(-10px, -35px); opacity: 0.1; }
+  75% { transform: translate(20px, -15px); opacity: 0.2; }
+}
+
+/* Hero image 3D tilt container */
+.hero-image-wrapper {
+  position: relative;
+  animation: fadeInUp 0.8s var(--ease-out-expo) 0.4s both;
+  transform-style: preserve-3d;
+  perspective: 1200px;
+}
+
+.hero-image {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg), 0 0 80px rgba(15, 185, 161, 0.08);
+  position: relative;
+  background: var(--bg-card);
+  aspect-ratio: 4/5;
+  transition: transform 0.6s var(--ease-out-expo), box-shadow 0.6s ease;
+  border: 1px solid var(--border-light);
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(15, 185, 161, 0.05), transparent 60%);
+  pointer-events: none;
+  border-radius: 30px;
+}
+
+/* Glow ring behind hero image */
+.hero-image-glow {
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  top: -5%;
+  left: -5%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(15, 185, 161, 0.08) 0%, transparent 70%);
+  animation: glowPulse 4s infinite ease-in-out;
+  z-index: -1;
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.05); opacity: 0.8; }
+}
+
+/* Decorative cross/plus shapes */
+.hero-deco-cross {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  z-index: 1;
+}
+
+.hero-deco-cross::before,
+.hero-deco-cross::after {
+  content: '';
+  position: absolute;
+  background: var(--accent);
+  border-radius: 2px;
+  opacity: 0.2;
+}
+
+.hero-deco-cross::before {
+  width: 100%;
+  height: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.hero-deco-cross::after {
+  width: 3px;
+  height: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-deco-cross:nth-of-type(1) { top: 15%; left: 5%; animation: spinSlow 20s infinite linear; }
+.hero-deco-cross:nth-of-type(2) { bottom: 20%; right: 15%; animation: spinSlow 25s infinite linear reverse; }
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 /* ═══════════════════════════════════════════
@@ -1040,6 +1285,64 @@ body::before {
 /* ═══════════════════════════════════════════
    TESTIMONIALS
    ═══════════════════════════════════════════ */
+.testimonials-wrapper {
+  position: relative;
+}
+
+.testimonials-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 48px;
+  padding: 28px 40px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.testimonials-summary-score {
+  text-align: center;
+}
+
+.testimonials-summary-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.testimonials-summary-stars {
+  display: flex;
+  gap: 3px;
+  color: var(--gold-400);
+  font-size: 1.1rem;
+  margin-top: 4px;
+  justify-content: center;
+}
+
+.testimonials-summary-divider {
+  width: 1px;
+  height: 48px;
+  background: var(--border-color);
+}
+
+.testimonials-summary-text {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.testimonials-summary-text strong {
+  color: var(--text-primary);
+  display: block;
+  font-size: 1.1rem;
+}
+
 .testimonials-slider {
   position: relative;
   overflow: hidden;
@@ -1055,43 +1358,83 @@ body::before {
   min-width: calc(33.333% - 16px);
   background: var(--bg-card);
   border: 1px solid var(--border-light);
-  border-radius: 20px;
-  padding: 32px;
+  border-radius: 24px;
+  padding: 36px 32px 32px;
   flex-shrink: 0;
-  transition: all 0.3s ease;
+  transition: all 0.4s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--gradient-accent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
 }
 
 .testimonial-card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: var(--border-color);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.testimonial-card:hover::before { opacity: 1; }
+
+.testimonial-quote-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  color: var(--accent);
+  margin-bottom: 20px;
+  transition: all 0.3s ease;
+}
+
+.testimonial-card:hover .testimonial-quote-icon {
+  background: var(--gradient-accent);
+  color: white;
+  transform: scale(1.05) rotate(-5deg);
 }
 
 .testimonial-stars {
   display: flex;
   gap: 3px;
   color: var(--gold-400);
-  font-size: 1rem;
+  font-size: 0.95rem;
   margin-bottom: 16px;
 }
 
 .testimonial-text {
   font-size: 1rem;
   color: var(--text-secondary);
-  line-height: 1.7;
+  line-height: 1.75;
   font-style: italic;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
+  position: relative;
 }
 
 .testimonial-author {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-light);
 }
 
 .testimonial-avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
   background: var(--gradient-accent);
   display: flex;
   align-items: center;
@@ -1099,10 +1442,11 @@ body::before {
   color: white;
   font-weight: 700;
   font-size: 1rem;
+  flex-shrink: 0;
 }
 
 .testimonial-name {
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.95rem;
   color: var(--text-primary);
 }
@@ -1110,19 +1454,33 @@ body::before {
 .testimonial-role {
   font-size: 0.8rem;
   color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.testimonial-verified {
+  color: var(--accent);
+  font-size: 0.85rem;
+}
+
+.testimonials-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
 }
 
 .testimonials-nav {
   display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 32px;
+  gap: 10px;
 }
 
 .testimonials-nav button {
-  width: 44px;
-  height: 44px;
-  border-radius: 12px;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
   border: 1px solid var(--border-color);
   background: var(--bg-card);
   color: var(--text-secondary);
@@ -1137,6 +1495,31 @@ body::before {
   background: var(--accent);
   color: white;
   border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(15, 185, 161, 0.3);
+}
+
+.testimonials-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.testimonials-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-color);
+  border: none;
+  padding: 0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.testimonials-dot.active {
+  width: 28px;
+  border-radius: 4px;
+  background: var(--accent);
 }
 
 /* ═══════════════════════════════════════════
@@ -1531,51 +1914,143 @@ body::before {
 @media (max-width: 1024px) {
   .why-grid { grid-template-columns: repeat(2, 1fr); }
   .testimonial-card { min-width: calc(50% - 12px); }
-  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .hero-content { gap: 40px; }
+  .location-grid { gap: 32px; }
+  .hero-3d-cube { width: 45px; height: 45px; }
+  .hero-3d-cube .face { width: 45px; height: 45px; }
+  .hero-3d-cube .face:nth-child(1) { transform: rotateY(0deg) translateZ(22px); }
+  .hero-3d-cube .face:nth-child(2) { transform: rotateY(90deg) translateZ(22px); }
+  .hero-3d-cube .face:nth-child(3) { transform: rotateY(180deg) translateZ(22px); }
+  .hero-3d-cube .face:nth-child(4) { transform: rotateY(270deg) translateZ(22px); }
+  .hero-3d-cube .face:nth-child(5) { transform: rotateX(90deg) translateZ(22px); }
+  .hero-3d-cube .face:nth-child(6) { transform: rotateX(-90deg) translateZ(22px); }
+  .hero-3d-ring { width: 70px; height: 70px; }
 }
 
 @media (max-width: 768px) {
+  :root {
+    --section-pad: clamp(48px, 8vw, 80px);
+  }
+
+  .container { padding: 0 20px; }
+
   .nav-links { display: none; }
   .nav-cta { display: none; }
   .hamburger { display: flex; }
+  .nav-inner { height: 64px; }
+
+  .hero {
+    min-height: auto;
+    padding-top: 64px;
+    padding-bottom: 40px;
+  }
 
   .hero-content {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: 40px;
+    gap: 36px;
+    padding: 32px 0;
   }
 
-  .hero-desc { margin-left: auto; margin-right: auto; }
+  .hero-left { order: 1; }
+  .hero-image-wrapper { order: 0; }
+
+  .hero-badge { font-size: 0.75rem; padding: 6px 14px; margin-bottom: 20px; }
+  .hero-title { font-size: clamp(1.8rem, 7vw, 2.6rem); margin-bottom: 8px; }
+  .hero-subtitle { font-size: clamp(0.95rem, 3vw, 1.15rem); margin-bottom: 16px; }
+  .hero-desc { margin-left: auto; margin-right: auto; font-size: 0.95rem; margin-bottom: 28px; max-width: 100%; }
   .hero-actions { justify-content: center; }
-  .hero-stats { justify-content: center; }
+  .hero-stats { justify-content: center; gap: 32px; margin-top: 32px; }
+  .hero-stat-num { font-size: 1.6rem; }
 
-  .hero-image { max-width: 360px; }
-  .hero-float-card.card-rating { left: 0; }
-  .hero-float-card.card-patients { right: 0; }
+  .hero-image { max-width: 300px; border-radius: 24px; }
+  .hero-float-card { padding: 12px 16px; border-radius: 12px; }
+  .hero-float-card.card-rating { left: 0; bottom: 20px; }
+  .hero-float-card.card-patients { right: 0; top: 20px; }
+  .card-rating-score { font-size: 1.2rem; }
+  .card-patients-num { font-size: 1.4rem; }
+  .card-rating-text, .card-patients-label { font-size: 0.7rem; }
 
-  .about-grid { grid-template-columns: 1fr; }
+  .hero-3d-scene { display: none; }
+
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-image { max-width: 400px; margin: 0 auto; }
   .about-highlights { grid-template-columns: 1fr; }
+  .about-title { font-size: clamp(1.4rem, 5vw, 1.8rem); }
 
-  .treatments-grid { grid-template-columns: 1fr; }
+  .section-header { margin-bottom: 40px; }
+  .section-title { font-size: clamp(1.5rem, 5vw, 2rem); }
+  .section-desc { font-size: 0.95rem; }
 
-  .why-grid { grid-template-columns: 1fr 1fr; }
+  .treatments-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .treatment-card { padding: 24px 20px; border-radius: 16px; }
+  .treatment-icon { width: 48px; height: 48px; font-size: 1.3rem; border-radius: 14px; margin-bottom: 16px; }
+  .treatment-card h3 { font-size: 1rem; }
+  .treatment-card p { font-size: 0.85rem; }
 
-  .testimonial-card { min-width: calc(100% - 0px); }
+  .why-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .why-card { padding: 28px 20px; border-radius: 16px; }
+  .why-icon { width: 56px; height: 56px; font-size: 1.6rem; border-radius: 16px; }
+  .why-card h3 { font-size: 1rem; }
+  .why-card p { font-size: 0.8rem; }
 
-  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .testimonial-card { min-width: 100%; }
+  .testimonials-summary { flex-direction: row; padding: 20px 24px; gap: 16px; }
+  .testimonials-summary-num { font-size: 2.4rem; }
 
-  .location-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .gallery-item { border-radius: 12px; }
 
-  .footer-grid { grid-template-columns: 1fr; gap: 24px; }
-  .footer-bottom { flex-direction: column; text-align: center; }
+  .location-grid { grid-template-columns: 1fr; gap: 24px; }
+  .location-map { aspect-ratio: 16/10; }
+
+  .cta-content { padding: 60px 0; }
+  .cta-content h2 { font-size: clamp(1.4rem, 5vw, 2rem); }
+  .cta-content p { font-size: 0.95rem; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+  .footer-bottom { flex-direction: column; text-align: center; gap: 8px; }
+
+  .whatsapp-fab { width: 52px; height: 52px; font-size: 1.5rem; bottom: 20px; right: 20px; }
+  .back-to-top { bottom: 84px; right: 20px; width: 40px; height: 40px; }
 }
 
 @media (max-width: 480px) {
+  .container { padding: 0 16px; }
+
+  .hero-title { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+  .hero-image { max-width: 260px; }
+
+  .hero-stats { flex-direction: row; gap: 20px; flex-wrap: wrap; justify-content: center; }
+  .hero-actions { flex-direction: column; align-items: center; gap: 12px; }
+  .hero-actions .btn-primary,
+  .hero-actions .btn-secondary { width: 100%; justify-content: center; padding: 14px 24px; }
+
+  .treatments-grid { grid-template-columns: 1fr; }
+
   .why-grid { grid-template-columns: 1fr; }
+
   .gallery-grid { grid-template-columns: 1fr; }
-  .hero-stats { flex-direction: column; gap: 20px; }
-  .hero-actions { flex-direction: column; align-items: center; }
-  .cta-buttons { flex-direction: column; align-items: center; }
+
+  .cta-buttons { flex-direction: column; align-items: center; gap: 12px; }
+  .cta-buttons .btn-white,
+  .cta-buttons .btn-outline-white { width: 100%; justify-content: center; }
+
+  .testimonials-summary { flex-direction: column; text-align: center; }
+  .testimonials-summary-divider { width: 48px; height: 1px; }
+
+  .btn-primary, .btn-secondary { font-size: 0.9rem; padding: 14px 24px; border-radius: 12px; }
+
+  .section-label { font-size: 0.7rem; letter-spacing: 1.5px; }
+}
+
+@media (max-width: 360px) {
+  .hero-float-card.card-rating { left: -5px; }
+  .hero-float-card.card-patients { right: -5px; }
+  .hero-image { max-width: 230px; }
+  .hero-stat-num { font-size: 1.4rem; }
+  .nav-logo-text { font-size: 1.1rem; }
 }
 
 /* ═══════════════════════════════════════════
@@ -1658,6 +2133,39 @@ body, .navbar, .section, .footer, .treatment-card, .why-card, .testimonial-card,
   <div class="hero-bg-orb"></div>
   <div class="hero-bg-orb"></div>
 
+  <!-- 3D Floating Elements -->
+  <div class="hero-3d-scene">
+    <!-- 3D Cube -->
+    <div class="hero-3d-cube">
+      <div class="face"></div><div class="face"></div><div class="face"></div>
+      <div class="face"></div><div class="face"></div><div class="face"></div>
+    </div>
+
+    <!-- 3D Octahedron -->
+    <div class="hero-3d-octa">
+      <div class="tri"></div><div class="tri"></div><div class="tri"></div><div class="tri"></div>
+    </div>
+
+    <!-- 3D Ring -->
+    <div class="hero-3d-ring"></div>
+
+    <!-- 3D Pyramid -->
+    <div class="hero-3d-pyramid">
+      <div class="pyra-face"></div><div class="pyra-face"></div><div class="pyra-face"></div>
+    </div>
+
+    <!-- Floating dots -->
+    <div class="hero-3d-dots">
+      <div class="hero-dot"></div><div class="hero-dot"></div><div class="hero-dot"></div>
+      <div class="hero-dot"></div><div class="hero-dot"></div><div class="hero-dot"></div>
+      <div class="hero-dot"></div><div class="hero-dot"></div>
+    </div>
+
+    <!-- Decorative crosses -->
+    <div class="hero-deco-cross"></div>
+    <div class="hero-deco-cross"></div>
+  </div>
+
   <div class="container">
     <div class="hero-content">
       <div class="hero-left">
@@ -1704,7 +2212,8 @@ body, .navbar, .section, .footer, .treatment-card, .why-card, .testimonial-card,
         </div>
       </div>
 
-      <div class="hero-image-wrapper">
+      <div class="hero-image-wrapper" id="heroImageWrapper">
+        <div class="hero-image-glow"></div>
         <div class="hero-image">
           <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&h=750&fit=crop&crop=faces" alt="Dr. Reeta Tari Clinic" loading="eager">
         </div>
@@ -1927,92 +2436,122 @@ body, .navbar, .section, .footer, .treatment-card, .why-card, .testimonial-card,
       </p>
     </div>
 
-    <div class="testimonials-slider reveal">
-      <div class="testimonials-track" id="testimonialsTrack">
-        <div class="testimonial-card">
-          <div class="testimonial-stars">
-            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
-          </div>
-          <p class="testimonial-text">
-            <span class="en">"Clinic is hygienic and well maintained and the staff is very helpful. Dr. Tari really takes time to understand your skin concerns and provides the best treatment."</span>
-            <span class="hi">"क्लिनिक स्वच्छ और अच्छी तरह से रखा गया है और स्टाफ बहुत मददगार है। डॉ. तारी वास्तव में आपकी त्वचा की चिंताओं को समझने में समय लेती हैं और सर्वोत्तम उपचार प्रदान करती हैं।"</span>
-          </p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">NY</div>
-            <div>
-              <div class="testimonial-name">Neelam Yadav</div>
-              <div class="testimonial-role"><span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-stars">
-            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
-          </div>
-          <p class="testimonial-text">
-            <span class="en">"Good experience & good service. The treatment for my pigmentation was very effective. Highly recommend Dr. Reeta Tari for any skin concerns!"</span>
-            <span class="hi">"अच्छा अनुभव और अच्छी सेवा। मेरे पिगमेंटेशन के लिए उपचार बहुत प्रभावी था। किसी भी त्वचा संबंधी चिंता के लिए डॉ. रीता तारी की अत्यधिक सिफारिश करता हूं!"</span>
-          </p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">VS</div>
-            <div>
-              <div class="testimonial-name">Vikas Suryawanshi</div>
-              <div class="testimonial-role"><span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-stars">
-            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
-          </div>
-          <p class="testimonial-text">
-            <span class="en">"My acne issue has been solved and skin is getting better! Dr. Tari's treatment for PCOD-related acne was life-changing. I feel so much more confident now."</span>
-            <span class="hi">"मेरी मुहांसों की समस्या हल हो गई है और त्वचा बेहतर हो रही है! PCOD से संबंधित मुहांसों के लिए डॉ. तारी का उपचार जीवन बदलने वाला था। अब मुझे बहुत अधिक आत्मविश्वास महसूस होता है।"</span>
-          </p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">SV</div>
-            <div>
-              <div class="testimonial-name">Sarika Vani</div>
-              <div class="testimonial-role"><span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span></div>
-            </div>
-          </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-stars">
+    <div class="testimonials-wrapper reveal">
+      <!-- Rating Summary -->
+      <div class="testimonials-summary">
+        <div class="testimonials-summary-score">
+          <div class="testimonials-summary-num">4.8</div>
+          <div class="testimonials-summary-stars">
             <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star-half"></i>
           </div>
-          <p class="testimonial-text">
-            <span class="en">"I've been visiting Dr. Tari for my hair fall treatment and the results have been amazing. PRP sessions really helped me regain confidence in my hair."</span>
-            <span class="hi">"मैं अपने बालों के झड़ने के उपचार के लिए डॉ. तारी के पास जा रहा हूं और परिणाम अद्भुत रहे हैं। PRP सत्रों ने वास्तव में मुझे अपने बालों में आत्मविश्वास वापस पाने में मदद की।"</span>
-          </p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">RP</div>
-            <div>
-              <div class="testimonial-name">Rajesh Patil</div>
-              <div class="testimonial-role"><span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span></div>
+        </div>
+        <div class="testimonials-summary-divider"></div>
+        <div class="testimonials-summary-text">
+          <strong>120+ <span class="en">Reviews</span><span class="hi">समीक्षाएं</span></strong>
+          <span class="en">on Google Maps</span><span class="hi">गूगल मैप्स पर</span>
+        </div>
+      </div>
+
+      <!-- Slider -->
+      <div class="testimonials-slider">
+        <div class="testimonials-track" id="testimonialsTrack">
+          <div class="testimonial-card">
+            <div class="testimonial-quote-icon"><i class="ph-fill ph-quotes"></i></div>
+            <div class="testimonial-stars">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+            <p class="testimonial-text">
+              <span class="en">"Clinic is hygienic and well maintained and the staff is very helpful. Dr. Tari really takes time to understand your skin concerns and provides the best treatment."</span>
+              <span class="hi">"क्लिनिक स्वच्छ और अच्छी तरह से रखा गया है और स्टाफ बहुत मददगार है। डॉ. तारी वास्तव में आपकी त्वचा की चिंताओं को समझने में समय लेती हैं और सर्वोत्तम उपचार प्रदान करती हैं।"</span>
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">NY</div>
+              <div>
+                <div class="testimonial-name">Neelam Yadav</div>
+                <div class="testimonial-role"><i class="ph-fill ph-google-logo"></i> <span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span> <i class="ph-fill ph-seal-check testimonial-verified"></i></div>
+              </div>
             </div>
           </div>
-        </div>
-        <div class="testimonial-card">
-          <div class="testimonial-stars">
-            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+          <div class="testimonial-card">
+            <div class="testimonial-quote-icon"><i class="ph-fill ph-quotes"></i></div>
+            <div class="testimonial-stars">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+            <p class="testimonial-text">
+              <span class="en">"Good experience & good service. The treatment for my pigmentation was very effective. Highly recommend Dr. Reeta Tari for any skin concerns!"</span>
+              <span class="hi">"अच्छा अनुभव और अच्छी सेवा। मेरे पिगमेंटेशन के लिए उपचार बहुत प्रभावी था। किसी भी त्वचा संबंधी चिंता के लिए डॉ. रीता तारी की अत्यधिक सिफारिश करता हूं!"</span>
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">VS</div>
+              <div>
+                <div class="testimonial-name">Vikas Suryawanshi</div>
+                <div class="testimonial-role"><i class="ph-fill ph-google-logo"></i> <span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span> <i class="ph-fill ph-seal-check testimonial-verified"></i></div>
+              </div>
+            </div>
           </div>
-          <p class="testimonial-text">
-            <span class="en">"The chemical peel treatment was fantastic! My dark spots have reduced significantly. The clinic environment is very professional and calming."</span>
-            <span class="hi">"केमिकल पील उपचार शानदार था! मेरे काले धब्बे काफी कम हो गए हैं। क्लिनिक का वातावरण बहुत पेशेवर और शांत है।"</span>
-          </p>
-          <div class="testimonial-author">
-            <div class="testimonial-avatar">PM</div>
-            <div>
-              <div class="testimonial-name">Priya Mehta</div>
-              <div class="testimonial-role"><span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span></div>
+          <div class="testimonial-card">
+            <div class="testimonial-quote-icon"><i class="ph-fill ph-quotes"></i></div>
+            <div class="testimonial-stars">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+            <p class="testimonial-text">
+              <span class="en">"My acne issue has been solved and skin is getting better! Dr. Tari's treatment for PCOD-related acne was life-changing. I feel so much more confident now."</span>
+              <span class="hi">"मेरी मुहांसों की समस्या हल हो गई है और त्वचा बेहतर हो रही है! PCOD से संबंधित मुहांसों के लिए डॉ. तारी का उपचार जीवन बदलने वाला था। अब मुझे बहुत अधिक आत्मविश्वास महसूस होता है।"</span>
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">SV</div>
+              <div>
+                <div class="testimonial-name">Sarika Vani</div>
+                <div class="testimonial-role"><i class="ph-fill ph-google-logo"></i> <span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span> <i class="ph-fill ph-seal-check testimonial-verified"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-quote-icon"><i class="ph-fill ph-quotes"></i></div>
+            <div class="testimonial-stars">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star-half"></i>
+            </div>
+            <p class="testimonial-text">
+              <span class="en">"I've been visiting Dr. Tari for my hair fall treatment and the results have been amazing. PRP sessions really helped me regain confidence in my hair."</span>
+              <span class="hi">"मैं अपने बालों के झड़ने के उपचार के लिए डॉ. तारी के पास जा रहा हूं और परिणाम अद्भुत रहे हैं। PRP सत्रों ने वास्तव में मुझे अपने बालों में आत्मविश्वास वापस पाने में मदद की।"</span>
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">RP</div>
+              <div>
+                <div class="testimonial-name">Rajesh Patil</div>
+                <div class="testimonial-role"><i class="ph-fill ph-google-logo"></i> <span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span> <i class="ph-fill ph-seal-check testimonial-verified"></i></div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-quote-icon"><i class="ph-fill ph-quotes"></i></div>
+            <div class="testimonial-stars">
+              <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i>
+            </div>
+            <p class="testimonial-text">
+              <span class="en">"The chemical peel treatment was fantastic! My dark spots have reduced significantly. The clinic environment is very professional and calming."</span>
+              <span class="hi">"केमिकल पील उपचार शानदार था! मेरे काले धब्बे काफी कम हो गए हैं। क्लिनिक का वातावरण बहुत पेशेवर और शांत है।"</span>
+            </p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">PM</div>
+              <div>
+                <div class="testimonial-name">Priya Mehta</div>
+                <div class="testimonial-role"><i class="ph-fill ph-google-logo"></i> <span class="en">Google Review</span><span class="hi">गूगल समीक्षा</span> <i class="ph-fill ph-seal-check testimonial-verified"></i></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
-      <div class="testimonials-nav">
-        <button onclick="slideTestimonials(-1)" aria-label="Previous"><i class="ph ph-caret-left"></i></button>
-        <button onclick="slideTestimonials(1)" aria-label="Next"><i class="ph ph-caret-right"></i></button>
+
+      <!-- Controls -->
+      <div class="testimonials-controls">
+        <div class="testimonials-nav">
+          <button onclick="slideTestimonials(-1)" aria-label="Previous"><i class="ph-bold ph-caret-left"></i></button>
+        </div>
+        <div class="testimonials-dots" id="testimonialsDots"></div>
+        <div class="testimonials-nav">
+          <button onclick="slideTestimonials(1)" aria-label="Next"><i class="ph-bold ph-caret-right"></i></button>
+        </div>
       </div>
     </div>
   </div>
@@ -2306,23 +2845,60 @@ document.querySelectorAll('.tilt-card').forEach(card => {
 /* ─── TESTIMONIALS SLIDER ─── */
 let testimonialIndex = 0;
 const track = document.getElementById('testimonialsTrack');
+const dotsContainer = document.getElementById('testimonialsDots');
 
-function slideTestimonials(dir) {
+function getMaxTestimonialIndex() {
+  const cards = track.querySelectorAll('.testimonial-card');
+  if (window.innerWidth <= 768) return cards.length - 1;
+  if (window.innerWidth <= 1024) return cards.length - 2;
+  return cards.length - 3;
+}
+
+function buildDots() {
+  const maxIdx = getMaxTestimonialIndex();
+  dotsContainer.innerHTML = '';
+  for (let i = 0; i <= maxIdx; i++) {
+    const dot = document.createElement('button');
+    dot.className = 'testimonials-dot' + (i === testimonialIndex ? ' active' : '');
+    dot.setAttribute('aria-label', 'Go to slide ' + (i + 1));
+    dot.onclick = () => goToTestimonial(i);
+    dotsContainer.appendChild(dot);
+  }
+}
+
+function updateDots() {
+  const dots = dotsContainer.querySelectorAll('.testimonials-dot');
+  dots.forEach((d, i) => d.classList.toggle('active', i === testimonialIndex));
+}
+
+function goToTestimonial(idx) {
   const cards = track.querySelectorAll('.testimonial-card');
   const cardWidth = cards[0].offsetWidth + 24;
-  let maxIndex;
-  
-  if (window.innerWidth <= 768) {
-    maxIndex = cards.length - 1;
-  } else if (window.innerWidth <= 1024) {
-    maxIndex = cards.length - 2;
-  } else {
-    maxIndex = cards.length - 3;
-  }
-  
-  testimonialIndex = Math.max(0, Math.min(maxIndex, testimonialIndex + dir));
+  testimonialIndex = Math.max(0, Math.min(getMaxTestimonialIndex(), idx));
   track.style.transform = `translateX(-${testimonialIndex * cardWidth}px)`;
+  updateDots();
 }
+
+function slideTestimonials(dir) {
+  goToTestimonial(testimonialIndex + dir);
+}
+
+buildDots();
+window.addEventListener('resize', () => {
+  testimonialIndex = Math.min(testimonialIndex, getMaxTestimonialIndex());
+  buildDots();
+  goToTestimonial(testimonialIndex);
+});
+
+/* Auto-play testimonials */
+let autoSlide = setInterval(() => slideTestimonials(1), 5000);
+track.closest('.testimonials-wrapper').addEventListener('mouseenter', () => clearInterval(autoSlide));
+track.closest('.testimonials-wrapper').addEventListener('mouseleave', () => {
+  autoSlide = setInterval(() => {
+    if (testimonialIndex >= getMaxTestimonialIndex()) goToTestimonial(0);
+    else slideTestimonials(1);
+  }, 5000);
+});
 
 /* ─── COUNTER ANIMATION ─── */
 const counters = document.querySelectorAll('.hero-stat-num, .card-patients-num');
@@ -2360,6 +2936,43 @@ window.addEventListener('scroll', () => {
     const speed = (i + 1) * 0.08;
     orb.style.transform = `translateY(${scrolled * speed}px)`;
   });
+}, { passive: true });
+
+/* ─── 3D TILT ON HERO IMAGE ─── */
+const heroWrapper = document.getElementById('heroImageWrapper');
+if (heroWrapper && window.innerWidth > 768) {
+  heroWrapper.addEventListener('mousemove', (e) => {
+    const rect = heroWrapper.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateX = (y - centerY) / centerY * -8;
+    const rotateY = (x - centerX) / centerX * 8;
+    const heroImg = heroWrapper.querySelector('.hero-image');
+    if (heroImg) {
+      heroImg.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+      heroImg.style.boxShadow = `${-rotateY * 2}px ${rotateX * 2}px 60px rgba(15, 185, 161, 0.12), var(--shadow-lg)`;
+    }
+  });
+
+  heroWrapper.addEventListener('mouseleave', () => {
+    const heroImg = heroWrapper.querySelector('.hero-image');
+    if (heroImg) {
+      heroImg.style.transform = '';
+      heroImg.style.boxShadow = '';
+    }
+  });
+}
+
+/* ─── TOUCH SWIPE FOR TESTIMONIALS ─── */
+let touchStartX = 0;
+let touchEndX = 0;
+track.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+track.addEventListener('touchend', (e) => {
+  touchEndX = e.changedTouches[0].screenX;
+  const diff = touchStartX - touchEndX;
+  if (Math.abs(diff) > 50) slideTestimonials(diff > 0 ? 1 : -1);
 }, { passive: true });
 </script>
 
